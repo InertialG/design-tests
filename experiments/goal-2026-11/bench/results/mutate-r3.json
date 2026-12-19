@@ -1,0 +1,84 @@
+{
+ "model": "bench-runs/meeting-r3/会议室.als",
+ "skipped": "Book_Banned,Two_releases_not_banned,Banned_then_next_week,TooLong_Banned,InPast_Banned,Banned_OverLimit,Banned_Taken",
+ "rows": [
+  {
+   "kind": "cmp",
+   "line": 49,
+   "caught": false,
+   "by": []
+  },
+  {
+   "kind": "cmp",
+   "line": 50,
+   "caught": false,
+   "by": []
+  },
+  {
+   "kind": "cmp",
+   "line": 59,
+   "caught": true,
+   "by": [
+    "cancelledEffect_any",
+    "checkedInEffect_any",
+    "notStartedCancellable_any"
+   ]
+  },
+  {
+   "kind": "cmp",
+   "line": 63,
+   "caught": false,
+   "by": []
+  },
+  {
+   "kind": "cmp",
+   "line": 83,
+   "caught": true,
+   "by": [
+    "tickEffect_any",
+    "releasedAtQuarter_any"
+   ]
+  },
+  {
+   "kind": "cmp",
+   "line": 90,
+   "caught": true,
+   "by": [
+    "Book_TwoHours"
+   ]
+  },
+  {
+   "kind": "cmp",
+   "line": 93,
+   "caught": true,
+   "by": [
+    "withinDaily_step",
+    "thirdSameDayRefused_any"
+   ]
+  },
+  {
+   "kind": "order",
+   "line": 98,
+   "caught": false,
+   "by": []
+  },
+  {
+   "kind": "order",
+   "line": 110,
+   "caught": false,
+   "by": []
+  },
+  {
+   "kind": "frame",
+   "line": 131,
+   "caught": true,
+   "by": [
+    "usedContiguous_step",
+    "marksOnUsed_step",
+    "madeInPast_step",
+    "lengthsOk_step",
+    "notBookedLate_step"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,77 @@
+{
+ "model": "library/models/good.als",
+ "rows": [
+  {
+   "kind": "cmp",
+   "line": 22,
+   "caught": false,
+   "by": []
+  },
+  {
+   "kind": "cmp",
+   "line": 23,
+   "caught": false,
+   "by": []
+  },
+  {
+   "kind": "cmp",
+   "line": 30,
+   "caught": false,
+   "by": []
+  },
+  {
+   "kind": "cmp",
+   "line": 69,
+   "caught": true,
+   "by": [
+    "withinLimit_step"
+   ]
+  },
+  {
+   "kind": "ovr",
+   "line": 64,
+   "caught": false,
+   "by": []
+  },
+  {
+   "kind": "order",
+   "line": 45,
+   "caught": false,
+   "by": []
+  },
+  {
+   "kind": "order",
+   "line": 46,
+   "caught": false,
+   "by": []
+  },
+  {
+   "kind": "frame",
+   "line": 62,
+   "caught": true,
+   "by": [
+    "heldAreInCatalog_step",
+    "failedSaveChangesNothing_any",
+    "NoSuchBook_TakenByOther"
+   ]
+  },
+  {
+   "kind": "frame",
+   "line": 64,
+   "caught": true,
+   "by": [
+    "datesMatchHolding_step",
+    "oneDatePerBook_step",
+    "failedSaveChangesNothing_any"
+   ]
+  },
+  {
+   "kind": "frame",
+   "line": 65,
+   "caught": true,
+   "by": [
+    "failedSaveChangesNothing_any"
+   ]
+  }
+ ]
+}

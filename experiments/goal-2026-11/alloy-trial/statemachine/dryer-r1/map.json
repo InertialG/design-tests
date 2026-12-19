@@ -1,0 +1,44 @@
+{
+  "params": {
+    "每天分钟数": {"fun": "minutesPerDay"},
+    "烘干时长": {"fun": "dryTime"},
+    "等候时限": {"fun": "waitLimit"},
+    "队长上限": {"fun": "maxQueue"},
+    "每天次数": {"fun": "dailyRuns"},
+    "爽约上限": {"fun": "noShowLimit"}
+  },
+  "types": {"人": "Person"},
+  "atoms": {"一号机": "M1", "二号机": "M2", "等开机": "Waiting", "在烘": "Running"},
+  "admin": "Admin",
+  "init": "init",
+  "scope": "5",
+  "reply_sig": "Outcome",
+  "all_requests": "Request",
+  "requests": {
+    "排队": {"sig": "Join", "args": {"谁": "who"}, "reply": "q.outcome"},
+    "开机": {"sig": "Start", "args": {"谁": "who", "机器": "machine"}, "reply": "q.outcome"},
+    "退出": {"sig": "Leave", "args": {"谁": "who"}, "reply": "q.outcome"},
+    "移出": {"sig": "Remove", "args": {"谁": "who", "被移的人": "target"}, "reply": "q.outcome"},
+    "过": {"sig": "Tick", "args": {"几分钟": "minutes"}}
+  },
+  "replies": {
+    "Joined": "排上了",
+    "AlreadyHolding": "已经占着位置",
+    "QueueFull": "队满了",
+    "OverQuota": "超次数了",
+    "Banned": "被禁排",
+    "Started": "开机了",
+    "NotYourTurn": "没轮到你",
+    "WrongMachine": "其他拒绝",
+    "Left": "已退出",
+    "AlreadyDrying": "已经在烘",
+    "NotHolding": "其他拒绝",
+    "Removed": "已移出",
+    "NotAdmin": "不是管理员"
+  },
+  "queries": {
+    "队": {"expr": "~pos", "decl": "Int -> Person"},
+    "机器": {"expr": "{ m: Machine, s: Status, p: Person, t: Int | s in m.status and p in m.user and t in m.began }", "decl": "Machine -> Status -> Person -> Int"},
+    "禁排": {"expr": "{ p: Person | p.noShows >= noShowLimit }", "decl": "Person"}
+  }
+}

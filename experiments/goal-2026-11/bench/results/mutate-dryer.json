@@ -1,0 +1,97 @@
+{
+ "model": "bench-runs/dryer-r1/烘干机.als",
+ "skipped": "tickTwiceIsTickSum_any,quotaLiftsNextDay,banLiftsNextDay,Banned_QueueFull,OverQuota_QueueFull",
+ "rows": [
+  {
+   "kind": "cmp",
+   "line": 47,
+   "caught": false,
+   "by": []
+  },
+  {
+   "kind": "cmp",
+   "line": 49,
+   "caught": false,
+   "by": []
+  },
+  {
+   "kind": "cmp",
+   "line": 60,
+   "caught": true,
+   "by": [
+    "holdersMayJoin_step",
+    "bannedRefused_any",
+    "Join_Banned"
+   ]
+  },
+  {
+   "kind": "cmp",
+   "line": 111,
+   "caught": true,
+   "by": [
+    "machineShape_step",
+    "onePlacePerPerson_step",
+    "holdersMayJoin_step",
+    "bannedHoldNothing_step",
+    "tickOneEffect_any"
+   ]
+  },
+  {
+   "kind": "cmp",
+   "line": 122,
+   "caught": true,
+   "by": [
+    "tickOneEffect_any",
+    "bothMachinesTie"
+   ]
+  },
+  {
+   "kind": "cmp",
+   "line": 140,
+   "caught": false,
+   "by": []
+  },
+  {
+   "kind": "ovr",
+   "line": 160,
+   "caught": true,
+   "by": [
+    "Join_OverQuota",
+    "Start_Started",
+    "Leave_AlreadyDrying",
+    "adminStopsRunning",
+    "adminBeyondQuota"
+   ]
+  },
+  {
+   "kind": "order",
+   "line": 66,
+   "caught": false,
+   "by": []
+  },
+  {
+   "kind": "frame",
+   "line": 157,
+   "caught": true,
+   "by": [
+    "machineShape_step",
+    "onePlacePerPerson_step",
+    "holdersMayJoin_step",
+    "bannedHoldNothing_step",
+    "joinedEffect_any"
+   ]
+  },
+  {
+   "kind": "frame",
+   "line": 160,
+   "caught": true,
+   "by": [
+    "countsInRange_step",
+    "withinDailyRuns_step",
+    "holdersMayJoin_step",
+    "quotaAndBanExclusive_step",
+    "joinedEffect_any"
+   ]
+  }
+ ]
+}

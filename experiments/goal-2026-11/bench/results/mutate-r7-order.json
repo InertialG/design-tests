@@ -1,0 +1,59 @@
+{
+ "model": "alloy-trial/statemachine/meeting-r7/会议室.als",
+ "skipped": null,
+ "rows": [
+  {
+   "kind": "order",
+   "line": 106,
+   "caught": false,
+   "by": []
+  },
+  {
+   "kind": "order",
+   "line": 107,
+   "caught": true,
+   "by": [
+    "maxHoursBoundary_any",
+    "Book_TooLong_InPast"
+   ]
+  },
+  {
+   "kind": "order",
+   "line": 108,
+   "caught": true,
+   "by": [
+    "Book_InPast_Banned"
+   ]
+  },
+  {
+   "kind": "order",
+   "line": 109,
+   "caught": true,
+   "by": [
+    "Book_Banned_DailyLimit"
+   ]
+  },
+  {
+   "kind": "order",
+   "line": 114,
+   "caught": false,
+   "by": []
+  },
+  {
+   "kind": "order",
+   "line": 119,
+   "caught": true,
+   "by": [
+    "CheckIn_NoBooking"
+   ]
+  },
+  {
+   "kind": "order",
+   "line": 120,
+   "caught": true,
+   "by": [
+    "CheckIn_NotYours_TooEarly"
+   ]
+  }
+ ]
+}

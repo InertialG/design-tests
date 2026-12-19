@@ -1,0 +1,114 @@
+{
+ "params": {
+  "每天小时数": {
+   "fun": "hoursPerDay"
+  },
+  "最长时长": {
+   "fun": "maxHours"
+  },
+  "最多提前天数": {
+   "fun": "maxDaysAhead"
+  },
+  "每人最多挂几张": {
+   "fun": "maxPending"
+  },
+  "每张最多刷几次": {
+   "fun": "maxSwipes"
+  }
+ },
+ "types": {
+  "员工": "Staff",
+  "客人": "Guest"
+ },
+ "atoms": {
+  "已批": "Confirmed",
+  "待批": "Pending"
+ },
+ "admin": "Desk",
+ "init": "init",
+ "scope": "5",
+ "reply_sig": "Outcome",
+ "all_requests": "Request",
+ "requests": {
+  "申请": {
+   "sig": "Apply",
+   "args": {
+    "谁": "who",
+    "客人": "guest",
+    "开始": "start",
+    "时长": "hours"
+   },
+   "reply": "q.outcome"
+  },
+  "批": {
+   "sig": "Approve",
+   "args": {
+    "谁": "who",
+    "客人": "guest",
+    "开始": "start"
+   },
+   "reply": "q.outcome"
+  },
+  "撤": {
+   "sig": "Revoke",
+   "args": {
+    "谁": "who",
+    "客人": "guest",
+    "开始": "start"
+   },
+   "reply": "q.outcome"
+  },
+  "刷": {
+   "sig": "Swipe",
+   "args": {
+    "客人": "guest"
+   },
+   "reply": "q.outcome"
+  },
+  "过": {
+   "sig": "Tick",
+   "args": {
+    "几小时": "hours"
+   }
+  }
+ },
+ "replies": {
+  "Waiting": "等批",
+  "Active": "已生效",
+  "TooLong": "太长了",
+  "TooEarly": "太早了",
+  "Overlap": "时间叠了",
+  "TooMany": "挂太多了",
+  "TooLate": "其他拒绝",
+  "Approved": "已批",
+  "NotDesk": "不是前台",
+  "AlreadyApproved": "其他拒绝",
+  "NoSuchPass": "其他拒绝",
+  "Withdrawn": "已撤",
+  "NotYours": "不是你的",
+  "AlreadyIn": "已经进过",
+  "Entered": "进去了",
+  "NoValidPass": "没有能用的证",
+  "SwipesFull": "刷满了"
+ },
+ "queries": {
+  "通行证表": {
+   "expr": "passTable",
+   "decl": "Guest -> Int -> Staff -> Int -> Status -> Int",
+   "rows": "live",
+   "cols": [
+    "r.visitor",
+    "r.from",
+    "r.owner",
+    "r.span",
+    "(r in Granted => Confirmed else Pending)",
+    "r.swiped"
+   ],
+   "note": "尺子这边补的：照模型里 passTable 的定义逐列写，不改模型"
+  },
+  "进门记录": {
+   "expr": "entryLog",
+   "decl": "Guest -> Int"
+  }
+ }
+}

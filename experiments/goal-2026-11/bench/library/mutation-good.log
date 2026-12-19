@@ -1,0 +1,7 @@
+good.als：埋了 10 处，模型自己的检查和 run 抓到 4 处（cmp 1/4，ovr 0/1，order 0/2，frame 3/3）
+  没抓到：cmp 第 22 行
+  没抓到：cmp 第 23 行
+  没抓到：cmp 第 30 行
+  没抓到：ovr 第 64 行
+  没抓到：order 第 45 行
+  没抓到：order 第 46 行

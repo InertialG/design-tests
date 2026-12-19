@@ -1,0 +1,84 @@
+{
+ "model": "bench-runs/meeting-r2/会议室.als",
+ "skipped": "Banned_TooMany,Banned_Taken",
+ "rows": [
+  {
+   "kind": "cmp",
+   "line": 42,
+   "caught": true,
+   "by": [
+    "releasedAtTheQuarter_any",
+    "banAtCount_any"
+   ]
+  },
+  {
+   "kind": "cmp",
+   "line": 50,
+   "caught": false,
+   "by": []
+  },
+  {
+   "kind": "cmp",
+   "line": 51,
+   "caught": true,
+   "by": [
+    "noOverlap_step"
+   ]
+  },
+  {
+   "kind": "cmp",
+   "line": 68,
+   "caught": false,
+   "by": []
+  },
+  {
+   "kind": "cmp",
+   "line": 69,
+   "caught": false,
+   "by": []
+  },
+  {
+   "kind": "cmp",
+   "line": 83,
+   "caught": true,
+   "by": [
+    "banAtCount_any",
+    "Book_Banned"
+   ]
+  },
+  {
+   "kind": "cmp",
+   "line": 90,
+   "caught": true,
+   "by": [
+    "maxHoursBoundary_any"
+   ]
+  },
+  {
+   "kind": "cmp",
+   "line": 113,
+   "caught": true,
+   "by": [
+    "bookedEffect_any"
+   ]
+  },
+  {
+   "kind": "order",
+   "line": 92,
+   "caught": false,
+   "by": []
+  },
+  {
+   "kind": "frame",
+   "line": 117,
+   "caught": true,
+   "by": [
+    "madeContiguous_step",
+    "droppedPresentMade_step",
+    "madeWellFormed_step",
+    "noOverlap_step",
+    "withinDayLimit_step"
+   ]
+  }
+ ]
+}

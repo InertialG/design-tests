@@ -1,0 +1,24 @@
+{
+  "note": "library.als 和 planted/ 下的埋错版本用同一张对照表。",
+  "params": {"借书上限": {"fun": "maxBooks"}, "超期天数": {"fun": "overdueAfter"}},
+  "types": {"人": "Person", "书": "Book"},
+  "init": "init",
+  "scope": "4",
+  "reply_sig": "Outcome",
+  "requests": {
+    "上架": {"sig": "Shelve", "args": {"书": "book"}, "reply": "q.outcome"},
+    "借书": {"sig": "Borrow", "args": {"谁": "who", "书": "book"}, "reply": "q.outcome"},
+    "还书": {"sig": "Return", "args": {"谁": "who", "书": "book"}, "reply": "q.outcome"},
+    "过天": {"sig": "AdvanceDay", "args": {"天数": "days"}}
+  },
+  "all_requests": "Request",
+  "fault": {"yes": "q in SaveFails", "no": "no SaveFails"},
+  "replies": {"Shelved": "上架了", "AlreadyThere": "已经有了", "Borrowed": "借到", "NoSuchBook": "没这本书",
+              "TakenByOther": "被人借走了", "HasOverdue": "有书超期未还", "AtLimit": "借满了",
+              "Returned": "还了", "NotHolding": "没借过", "NotSaved": "没存上"},
+  "queries": {
+    "在借":     {"expr": "holding", "decl": "Person -> Book"},
+    "超期名单": {"expr": "overduePeople", "decl": "set Person"},
+    "在借总数": {"expr": "#Person.holding", "decl": "one Int"}
+  }
+}

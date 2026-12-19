@@ -1,0 +1,42 @@
+{
+  "params": {
+    "每天整点数": {"fun": "hoursPerDay"},
+    "每周天数": {"fun": "daysPerWeek"},
+    "最长小时": {"fun": "maxHours"},
+    "每天次数": {"fun": "perDay"},
+    "释放刻数": {"fun": "releaseQuarters"},
+    "禁订次数": {"fun": "banCount"}
+  },
+  "types": {"人": "Person"},
+  "atoms": {"大会议室": "Big", "小会议室": "Small", "电话间": "Phone"},
+  "admin": "Admin",
+  "init": "init",
+  "scope": "6",
+  "reply_sig": "Outcome",
+  "all_requests": "Request",
+  "requests": {
+    "订":   {"sig": "Book",    "args": {"谁": "who", "房间": "room", "开始": "start", "时长": "hours"}, "reply": "q.outcome"},
+    "取消": {"sig": "Cancel",  "args": {"谁": "who", "房间": "room", "开始": "start"}, "reply": "q.outcome"},
+    "签到": {"sig": "CheckIn", "args": {"谁": "who", "房间": "room", "开始": "start"}, "reply": "q.outcome"},
+    "过":   {"sig": "Tick",    "args": {"几刻钟": "quarters"}}
+  },
+  "replies": {
+    "Booked": "订到",
+    "Taken": "被占了",
+    "TooMany": "超次数了",
+    "TooLong": "超时长",
+    "Banned": "被禁订",
+    "BadLength": "其他拒绝",
+    "HourOver": "其他拒绝",
+    "Cancelled": "已取消",
+    "AlreadyStarted": "已经开始",
+    "NoSuchBooking": "其他拒绝",
+    "NotYours": "其他拒绝",
+    "CheckedIn": "已签到",
+    "TooEarly": "其他拒绝",
+    "AlreadyCheckedIn": "其他拒绝"
+  },
+  "queries": {
+    "预订表": {"expr": "{ r: Room, st: Int, n: Int, p: Person | some s: active | s.room = r and s.bstart = st and s.blen = n and s.owner = p }", "decl": "Room -> Int -> Int -> Person"}
+  }
+}
